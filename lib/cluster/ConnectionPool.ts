@@ -23,6 +23,11 @@ export default class ConnectionPool extends EventEmitter {
 
   private specifiedOptions: { [key: string]: any } = {};
 
+  /**
+   * Whether nodes use TLS when no `tls` option is given for them
+   */
+  tlsByDefault = false;
+
   constructor(private redisOptions) {
     super();
   }
@@ -87,7 +92,7 @@ export default class ConnectionPool extends EventEmitter {
           },
           redisOptions,
           this.redisOptions,
-          { lazyConnect: true }
+          { lazyConnect: true, tls: this.tlsByDefault ? true : undefined }
         )
       );
       const endListener = () => {

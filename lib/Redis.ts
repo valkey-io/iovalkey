@@ -22,7 +22,13 @@ import {
   ScanStreamOptions,
   WriteableStream,
 } from "./types";
-import { CONNECTION_CLOSED_ERROR_MSG, Debug, isInt, parseURL } from "./utils";
+import {
+  CONNECTION_CLOSED_ERROR_MSG,
+  Debug,
+  isInt,
+  isTLSURL,
+  parseURL,
+} from "./utils";
 import applyMixin from "./utils/applyMixin";
 import Commander from "./utils/Commander";
 import { defaults, noop } from "./utils/lodash";
@@ -743,7 +749,7 @@ class Redis extends Commander implements DataHandledable {
         defaults(options, arg);
       } else if (typeof arg === "string") {
         defaults(options, parseURL(arg));
-        if (/^(?:rediss|valkeys):\/\//i.test(arg)) {
+        if (isTLSURL(arg)) {
           isTls = true;
         }
       } else if (typeof arg === "number") {
