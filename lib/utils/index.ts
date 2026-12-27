@@ -252,6 +252,13 @@ export function parseURL(url: string): Record<string, unknown> {
   return result;
 }
 
+/**
+ * Whether a connection URL asks for TLS through its scheme
+ */
+export function isTLSURL(url: string): boolean {
+  return /^(?:rediss|valkeys):\/\//i.test(url);
+}
+
 interface TLSOptions {
   port: number;
   host: string;

@@ -13,6 +13,7 @@ import {
   CONNECTION_CLOSED_ERROR_MSG,
   Debug,
   defaults,
+  isTLSURL,
   noop,
   sample,
   shuffle,
@@ -1068,6 +1069,12 @@ class Cluster extends Commander {
       throw new Error("`startupNodes` should contain at least one node.");
     }
     const startupNodes = normalizeNodeOptions(this.startupNodes);
+
+    // Nodes discovered through CLUSTER SLOTS or redirections have no scheme, so
+    // a TLS URL among the startup nodes has to enable TLS for the whole cluster.
+    this.connectionPool.tlsByDefault = this.startupNodes.some(
+      (node) => typeof node === "string" && isTLSURL(node)
+    );
 
     const hostnames = getUniqueHostnamesFromOptions(startupNodes);
     if (hostnames.length === 0) {
