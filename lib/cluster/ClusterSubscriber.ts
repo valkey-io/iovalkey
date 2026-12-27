@@ -115,6 +115,7 @@ export default class ClusterSubscriber {
     this.subscriber = new Redis({
       port: options.port,
       host: options.host,
+      family: options.family,
       username: options.username,
       password: options.password,
       enableReadyCheck: true,

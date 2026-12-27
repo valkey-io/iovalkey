@@ -75,4 +75,18 @@ describe("ClusterSubscriber", () => {
 
     expect(clientNames).to.eql(["ioredis-cluster(subscriber)"]);
   });
+
+  it("inherits the address family from the cluster connection options", () => {
+    const pool = new ConnectionPool({ family: 6 });
+    const subscriber = new ClusterSubscriber(pool, new EventEmitter());
+
+    pool.findOrCreate({ host: "127.0.0.1", port: 30000 });
+
+    subscriber.start();
+
+    expect(subscriber.getInstance().options.family).to.equal(6);
+
+    subscriber.stop();
+    pool.reset([]);
+  });
 });
