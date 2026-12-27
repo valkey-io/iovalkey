@@ -138,6 +138,11 @@ describe("cluster:tls option", () => {
       expectTLS(true);
     });
 
+    it("uses TLS when the URL has an empty tls option", async () => {
+      await useCluster(["valkeys://127.0.0.1:30001?tls="]);
+      expectTLS(true);
+    });
+
     it("prefers redisOptions.tls", async () => {
       await useCluster(["valkeys://127.0.0.1:30001"], {
         redisOptions: { tls: { ca: "123" } },

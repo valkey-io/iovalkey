@@ -139,6 +139,18 @@ describe("utils", () => {
   });
 
   describe(".parseURL", () => {
+    it("ignores an empty tls option", () => {
+      for (const query of ["tls", "tls="]) {
+        expect(utils.parseURL(`valkeys://127.0.0.1:6380?${query}&key=`)).to.eql(
+          { host: "127.0.0.1", port: "6380", key: "" }
+        );
+      }
+      expect(utils.parseURL("valkey://127.0.0.1?tls=true")).to.eql({
+        host: "127.0.0.1",
+        tls: "true",
+      });
+    });
+
     it("should return correctly", () => {
       expect(utils.parseURL("/tmp.sock")).to.eql({ path: "/tmp.sock" });
       expect(utils.parseURL("127.0.0.1")).to.eql({ host: "127.0.0.1" });
