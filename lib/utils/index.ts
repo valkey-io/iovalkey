@@ -241,6 +241,10 @@ export function parseURL(url: string): Record<string, unknown> {
   }
 
   const options = Object.fromEntries(parsed.searchParams);
+  if (options.tls === "") {
+    // An empty value would override the scheme and turn off TLS
+    delete options.tls;
+  }
   if (typeof options.family === "string") {
     const intFamily = Number.parseInt(options.family, 10);
     if (!Number.isNaN(intFamily)) {
